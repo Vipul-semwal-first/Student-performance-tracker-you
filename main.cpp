@@ -150,5 +150,45 @@ int main() {
             }
 
          }
-    
+         void best_two_scores(){
+            int n1, n2, n3;
+            printf("enter the first number: \n");
+            scanf("%d", &n1);
+            printf("enter the second number: \n");
+            scanf("%d", &n2);
+            printf("enter the third number: \n");
+            scanf("%d", &n3);
+            if(n1 >= n2 && n1 >= n3) {
+                if (n2 >= n3) {
+                    printf("The best two scores are: %d and %d\n", n1, n2);
+                } else {
+                    printf("The best two scores are: %d and %d\n", n1, n3);
+                }
+            } else if (n2 >= n1 && n2 >= n3) {
+                if (n1 >= n3 ) {
+                    printf("The best two scores are: %d and %d\n", n2, n1);
+                } else {
+                    printf("The best two scores are: %d and %d\n", n2, n3);
+                }
+            } else {
+                if (n1 >= n2) {
+                    printf("The best two scores are: %d and %d\n", n3, n1);
+                } else {
+                    printf("The best two scores are: %d and %d\n", n3, n2);
+                }
+            }
+
+          }
+           void power_calculator(){
+            int base, exponent;
+            long long result = 1;
+            printf("Enter base: ");
+            scanf("%d", &base);
+            printf("Enter exponent: ");
+            scanf("%d", &exponent);
+            for(int i = 0; i < exponent; i++) {
+                result *= base;
+            }
+            printf("%d raised to the power of %d is %lld\n", base, exponent, result);
+           }
 }
