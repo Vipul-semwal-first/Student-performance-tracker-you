@@ -60,6 +60,13 @@ int main() {
         case 8:
             power_calculator();
             break;
+        
+        case 9:
+            printf("Exiting the program...\n");
+            return 0;
+
+        default:
+            printf("Invalid choice. Please try again.\n");
      }
     return 0;
 
