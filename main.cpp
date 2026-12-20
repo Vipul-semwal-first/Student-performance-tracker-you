@@ -42,11 +42,19 @@ int main() {
             break;
         
         case 6:
-            GCD();
+            int a, b;
+            printf("Enter two numbers: ");
+            scanf("%d %d", &a, &b);
+            int gcd = GCD(a, b);
+            printf("GCD: %d\n", gcd);
             break;
         
         case 7:
-            factorial_calculator();
+            int n;
+            printf("Enter a number: ");
+            scanf("%d", &n);
+            int fact = factorial(n);
+            printf("Factorial: %d\n", fact);
             break;
 
         case 8:
@@ -55,4 +63,92 @@ int main() {
      }
     return 0;
 
+}
+   
+    int GCD(int a, int b){
+        while(b != 0){
+            if(a%b ==0){
+                return b;
+            }
+            else{
+                int rem = a%b;
+                int gcd = GCD(b, rem);
+                return gcd;
+            }
+        }   
+    }
+    int factorial(int n){
+        if(n ==0|| n == 1){
+            return 1;
+        }
+        else{
+            int fact = n * factorial(n - 1);
+            return fact;
+        }
+    }
+    int basic_calculator()
+{
+    int choice ;
+    float num1 , num2 , result;
+
+    printf("********MENU******** \n");
+     printf("1) Add \n");
+      printf("2) Subtract \n");
+       printf("3) Divide \n");
+        printf("4) Multiply \n");
+         printf("5) Exit \n");
+    
+
+         printf("Enter the choice = ");
+         scanf("%d" , &choice);
+         
+          while(choice>=5)
+         {
+            return -1;
+            break;
+         }
+
+         printf("Enter the number 1 =  ");
+         scanf("%f" , &num1);
+         printf("Enter the number 2 =  ");
+         scanf("%f" , &num2);
+
+         switch(choice)
+         {
+            case 1:
+            result = num1+num2;
+            printf(" The Result is = %0.0f" , result);
+            break;
+
+            case 2:
+            result = num1 - num2;
+            printf(" The result is = %0.0f" , result);
+            break;
+
+            case 3:
+            if(num2==0)
+            {
+                printf(" 0 can't be multiplied");
+                break;
+            }
+
+            result = num1 * num2;
+            printf(" The result is = %0.0f", result);
+            break;
+
+            case 4 :
+            if(num2==0)
+            {
+                printf(" The denominator should not be 0");
+                break;
+            }
+            else
+            {
+                result = num1/num2;
+                printf(" The result is = %0.2f" , result);
+                break;
+            }
+
+         }
+    
 }
